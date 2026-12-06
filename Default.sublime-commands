@@ -1,0 +1,24 @@
+[
+  {
+    "caption": "Paymos: Sign Webhook Payload (X-Webhook-Signature)",
+    "command": "paymos_sign_webhook"
+  },
+  {
+    "caption": "Paymos: Verify Webhook Signature",
+    "command": "paymos_verify_webhook"
+  },
+  {
+    "caption": "Paymos: Insert API / SDK Snippet",
+    "command": "paymos_insert_snippet"
+  },
+  {
+    "caption": "Paymos: Open Developer Documentation",
+    "command": "paymos_open_docs",
+    "args": { "url": "https://paymos.io/docs/overview" }
+  },
+  {
+    "caption": "Paymos: Open MCP Server Documentation",
+    "command": "paymos_open_docs",
+    "args": { "url": "https://paymos.io/docs/mcp" }
+  }
+]
