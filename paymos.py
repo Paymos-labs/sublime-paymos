@@ -7,7 +7,7 @@ import webbrowser
 import sublime
 import sublime_plugin
 
-from .paymos_core import sign_webhook, verify_webhook
+from .lib.paymos_core import sign_webhook, verify_webhook
 
 SNIPPETS = {
     "TypeScript — Create Invoice": (
