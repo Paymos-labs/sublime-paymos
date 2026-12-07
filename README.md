@@ -1,6 +1,6 @@
 # Paymos for Sublime Text
 
-Official Sublime Text 4 developer toolkit for the [Paymos](https://paymos.io) non-custodial stablecoin payment API (USDT, USDC, USD1, DAI, and gold-backed XAUT across 13 blockchain networks).
+Official Sublime Text 4 developer toolkit for the [Paymos](https://paymos.io) crypto payment gateway API — accept 4 stablecoins (USDT, USDC, USD1, DAI) and gold-backed XAUT across 13 mainnet networks for deposits (11 networks for withdrawals).
 
 ## Features
 

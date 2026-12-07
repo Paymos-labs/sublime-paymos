@@ -12,31 +12,42 @@ from .lib.paymos_core import sign_webhook, verify_webhook
 SNIPPETS = {
     "TypeScript — Create Invoice": (
         'import { Paymos } from "@paymos/sdk";\n\n'
-        'const paymos = new Paymos({ apiKey: process.env.PAYMOS_API_KEY! });\n'
+        'const paymos = new Paymos({\n'
+        '  apiKey: process.env.PAYMOS_API_KEY!,\n'
+        '  apiSecret: process.env.PAYMOS_API_SECRET!,\n'
+        '});\n'
         'const invoice = await paymos.invoices.create({\n'
+        '  projectId: process.env.PAYMOS_PROJECT_ID!,\n'
         '  amount: "49.00",\n'
         '  currency: "USD",\n'
         '  externalOrderId: "ORDER-1042",\n'
         '});\n'
-        'console.log(invoice.checkoutUrl);\n'
+        'console.log(invoice.paymentUrl);\n'
     ),
     "TypeScript — Verify Webhook": (
         'import { WebhookVerifier } from "@paymos/sdk";\n\n'
         'const verifier = new WebhookVerifier(process.env.PAYMOS_WEBHOOK_SECRET!);\n'
-        'const event = verifier.constructEvent(rawBody, signatureHeader);\n'
+        'const event = verifier.constructEvent(signatureHeader, rawBody);\n'
         'console.log(event.eventType, event.eventId);\n'
     ),
     "Python — Create Invoice": (
-        'from paymos import PaymosClient\n\n'
-        'client = PaymosClient(api_key="pm_live_...")\n'
-        'invoice = client.invoices.create(amount="49.00", currency="USD", external_order_id="ORDER-1042")\n'
-        'print(invoice.checkout_url)\n'
+        'from paymos import Paymos\n\n'
+        'client = Paymos(api_key="pk_live_...", api_secret="sk_live_...")\n'
+        'invoice = client.invoices.create(\n'
+        '    project_id="prj_001",\n'
+        '    amount="49.00",\n'
+        '    currency="USD",\n'
+        '    external_order_id="ORDER-1042",\n'
+        ')\n'
+        'print(invoice.payment_url)\n'
     ),
-    "cURL — Create Hosted Invoice": (
-        'curl -X POST https://api.paymos.io/api/v1/invoices \\\n'
-        '  -H "X-Api-Key: $PAYMOS_API_KEY" \\\n'
+    "cURL — Create Hosted Invoice (HMAC-SHA256)": (
+        '# Sign "{ts}\\nPOST\\n/v1/invoices\\n\\n{sha256_hex(body)}" with HMAC-SHA256 Base64\n'
+        'curl -X POST https://api.paymos.io/v1/invoices \\\n'
+        '  -H "Authorization: HMAC-SHA256 $PAYMOS_API_KEY:$PAYMOS_SIGNATURE" \\\n'
+        '  -H "X-Request-Timestamp: $PAYMOS_TIMESTAMP" \\\n'
         '  -H "Content-Type: application/json" \\\n'
-        '  -d \'{"amount":"49.00","currency":"USD","externalOrderId":"ORDER-1042"}\'\n'
+        '  -d \'{"project_id":"prj_001","amount":"49.00","currency":"USD","external_order_id":"ORDER-1042"}\'\n'
     ),
 }
 
